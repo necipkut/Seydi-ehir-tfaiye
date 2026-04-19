@@ -51,10 +51,8 @@ with st.expander("📅 İzin Hesaplama Raporu", expanded=True):
         st.success(f"**İZİNDEN DÜŞÜLECEK GÜN: {dus}**")
         if t_list:
             st.warning("Bayramlar:\n" + "\n".join(t_list))
-    else:
-        st.error("Bitiş tarihi başlangıçtan önce olamaz.")
 
-# Çift Takvim
+# Takvim Çizimi
 def ciz(y, a):
     aylar = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"]
     st.markdown(f"### {aylar[a-1]} {y}")
@@ -69,7 +67,6 @@ def ciz(y, a):
             if gun != 0:
                 t = date(y, a, gun)
                 v = v_bul(t)
-                # Tatillerde siyah çerçeve vurgusu
                 border = "2px solid black" if t in tatiller else "1px solid #eee"
                 cols[i].markdown(f"""
                 <div style="background:{v_renkler[v]}; color:{'black' if v==2 else 'white'}; 
@@ -77,7 +74,7 @@ def ciz(y, a):
                 {gun}<br><b>V{v}</b>
                 </div>""", unsafe_allow_html=True)
 
-# Nisan ve Mayıs'ı alt alta göster
 ciz(2026, 4)
 st.write("---")
 ciz(2026, 5)
+
